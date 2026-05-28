@@ -67,6 +67,7 @@
 #define RCC_APBSMENR2_OFFSET		0x50
 #define RCC_APBSMENR2				MMIO32(RCC_BASE + RCC_APBSMENR2_OFFSET)
 #define RCC_CCIPR			MMIO32(RCC_BASE + 0x54)
+#define RCC_CCIPR2			MMIO32(RCC_BASE + 0x58)
 #define RCC_BDCR			MMIO32(RCC_BASE + 0x5c)
 #define RCC_CSR				MMIO32(RCC_BASE + 0x60)
 /**@}*/
@@ -578,6 +579,22 @@
 #define RCC_CCIPR_USARTxSEL_LSE			RCC_CCIPR_LPUARTxSEL_LSE
 /**@}*/
 
+/**@}*/
+
+/** defgroup rcc_ccipr2_values RCC_CCIPR2 -  Peripherals independent clock config register 2
+ * @{
+ */
+#define RCC_CCIPR2_USBSEL_MASK			0x3
+#define RCC_CCIPR2_USBSEL_SHIFT 		12
+
+#define RCC_CCIPR2_FDCANSEL_MASK		0x3
+#define RCC_CCIPR2_FDCANSEL_SHIFT		8
+
+#define RCC_CCIPR2_I2S2SEL_MASK			0x3
+#define RCC_CCIPR2_I2S2SEL_SHIFT		2
+
+#define RCC_CCIPR2_I2S1SEL_MASK			0x3
+#define RCC_CCIPR2_I2S1SEL_SHIFT		0x0
 /**@}*/
 
 /** @defgroup rcc_bdcr BDCR Backup Domain Control Register
