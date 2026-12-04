@@ -53,6 +53,8 @@ subdirs = {
 	'stm32f3': 'f3',
 	'stm32f4': 'f4',
 	'stm32f7': 'f7',
+	'stm32g0': 'g0',
+	'stm32g4': 'g4',
 	'stm32h7': 'h7',
 	'stm32l4': 'l4',
 	'stm32u5': 'u5',
