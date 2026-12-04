@@ -33,7 +33,7 @@
 /** @brief Wait until Last Flash Operation has Ended */
 void flash_wait_for_last_operation(void)
 {
-	while ((FLASH_SR & FLASH_SR_BSY) == FLASH_SR_BSY);
+	while (FLASH_SR & (FLASH_SR_BSY | FLASH_SR_BSY2));
 }
 
 /** @brief Program a 64bits word to FLASH
@@ -88,6 +88,11 @@ void flash_erase_page(uint32_t page)
 	reg |= (page & FLASH_CR_PNB_MASK)  << FLASH_CR_PNB_SHIFT;
 	reg |= FLASH_CR_PER;
 	reg |= FLASH_CR_STRT;
+	if (page > FLASH_CR_PNB_MASK) {
+		reg |= FLASH_CR_BKER;
+	} else {
+		reg &= ~FLASH_CR_BKER;
+	}
 
 	FLASH_CR = reg;
 

@@ -502,6 +502,7 @@ void rcc_set_rng_clk_div(uint32_t rng_div)
  */
 void rcc_set_peripheral_clk_sel(uint32_t periph, uint32_t sel)
 {
+	volatile uint32_t *reg = &RCC_CCIPR;
 	uint8_t shift;
 	uint32_t mask;
 
@@ -538,13 +539,23 @@ void rcc_set_peripheral_clk_sel(uint32_t periph, uint32_t sel)
 			shift = RCC_CCIPR_USART1SEL_SHIFT;
 			mask = RCC_CCIPR_USARTxSEL_MASK;
 			break;
+		case FDCAN1_BASE:
+			reg = &RCC_CCIPR2;
+			shift = RCC_CCIPR2_FDCANSEL_SHIFT;
+			mask = RCC_CCIPR2_FDCANSEL_MASK;
+			break;
+		case USB_BASE:
+			reg = &RCC_CCIPR2;
+			shift = RCC_CCIPR2_USBSEL_SHIFT;
+			mask = RCC_CCIPR2_USBSEL_MASK;
+			break;
 		default:
 			cm3_assert_not_reached();
 			return;
 	}
 
-	uint32_t reg32 = RCC_CCIPR & ~(mask << shift);
-	RCC_CCIPR = reg32 | (sel << shift);
+	uint32_t regval = *reg & ~(mask << shift);
+	*reg = regval | (sel << shift);
 }
 
 static uint32_t rcc_get_clksel_freq(uint8_t shift) {

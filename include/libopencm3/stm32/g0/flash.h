@@ -101,6 +101,8 @@
 
 /** FLASH_SR_CFGBSY Programming or erase configuration busy. **/
 #define FLASH_SR_CFGBSY			(1 << 18)
+/** FLASH_SR_BSY2 Busy **/
+#define FLASH_SR_BSY2			(1 << 17)
 /** FLASH_SR_BSY Busy **/
 #define FLASH_SR_BSY			(1 << 16)
 /** FLASH_SR_OPTVERR Option and Engineering bits loading validity error **/
@@ -151,9 +153,11 @@
 #define FLASH_CR_OPTSTRT		(1 << 17)
 /** FLASH_CR_STRT Start **/
 #define FLASH_CR_STRT		(1 << 16)
+/** FLASH_CR_BKER Bank select for erase **/
+#define FLASH_CR_BKER		(1 << 13)
 
 #define FLASH_CR_PNB_SHIFT		3
-#define FLASH_CR_PNB_MASK		0x3f
+#define FLASH_CR_PNB_MASK		0x7f
 
 /** FLASH_CR_MER Mass erase **/
 #define FLASH_CR_MER			(1 << 2)
