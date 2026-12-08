@@ -30,6 +30,25 @@
 #define USART_PRESC(usart_base) MMIO32((usart_base) + 0x2C)
 /**@}*/
 
+/** @defgroup usart_presc_values USART_PRESC Values
+ * Kernel clock prescaler. usart_set_baudrate() and usart_get_baudrate()
+ * take it into account, so set it before setting the baud rate.
+@{*/
+#define USART_PRESC_PRESCALER_MASK	0xFU
+#define USART_PRESC_DIV1		0x0U
+#define USART_PRESC_DIV2		0x1U
+#define USART_PRESC_DIV4		0x2U
+#define USART_PRESC_DIV6		0x3U
+#define USART_PRESC_DIV8		0x4U
+#define USART_PRESC_DIV10		0x5U
+#define USART_PRESC_DIV12		0x6U
+#define USART_PRESC_DIV16		0x7U
+#define USART_PRESC_DIV32		0x8U
+#define USART_PRESC_DIV64		0x9U
+#define USART_PRESC_DIV128		0xAU
+#define USART_PRESC_DIV256		0xBU
+/**@}*/
+
 /** @addtogroup usart_cr1_values
 @{*/
 /** RX FIFO Full Interrupt Enable. */

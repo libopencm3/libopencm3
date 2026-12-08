@@ -34,13 +34,38 @@ Devices can have up to 3 USARTs and 2 UARTs.
 #include <libopencm3/stm32/usart.h>
 #include <libopencm3/stm32/rcc.h>
 
+/*
+ * The clock the baud rate generator runs from: the kernel clock, divided by
+ * the USART_PRESC prescaler on parts that have one.
+ */
+static uint32_t usart_baud_clock(uint32_t usart)
+{
+	const uint32_t clock = rcc_get_usart_clk_freq(usart);
+
+#ifdef USART_PRESC
+	static const uint16_t presc_div[] = {
+		1, 2, 4, 6, 8, 10, 12, 16, 32, 64, 128, 256
+	};
+	uint32_t presc = USART_PRESC(usart) & USART_PRESC_PRESCALER_MASK;
+
+	/* Values above DIV256 are reserved; treat them as the largest divider. */
+	if (presc >= sizeof(presc_div) / sizeof(presc_div[0])) {
+		presc = USART_PRESC_DIV256;
+	}
+	return clock / presc_div[presc];
+#else
+	return clock;
+#endif
+}
+
 /*---------------------------------------------------------------------------*/
 /** @brief USART Set Baudrate.
 
 The baud rate is computed from the APB high-speed prescaler clock (for
 USART1/6) or the APB low-speed prescaler clock (for other USARTs). These values
 must be correctly set before calling this function (refer to the
-rcc_clock_setup-* functions in RCC).
+rcc_clock_setup-* functions in RCC). On parts with a USART_PRESC register, the
+prescaler is applied too, so set it first.
 
 Note: For LPUART, baudrates over 2**24 (~16.7 Mbaud) may overflow
 the calculation and are therefore not supported by this function.
@@ -52,7 +77,7 @@ usart_reg_base
 
 void usart_set_baudrate(uint32_t usart, uint32_t baud)
 {
-	uint32_t clock = rcc_get_usart_clk_freq(usart);
+	uint32_t clock = usart_baud_clock(usart);
 
 	/*
 	 * Yes it is as simple as that. The reference manual is
@@ -106,7 +131,7 @@ the calculation and are therefore not supported by this function.
 
 uint32_t usart_get_baudrate(uint32_t usart)
 {
-	uint32_t clock = rcc_get_usart_clk_freq(usart);
+	uint32_t clock = usart_baud_clock(usart);
 	const uint32_t reg_brr = USART_BRR(usart);
 
 #ifdef LPUART1
