@@ -10,6 +10,7 @@ option(
 		'stm32f7',
 		'stm32g0',
 		'stm32g4',
+		'stm32h5',
 		'stm32l4',
 		'lm4f',
 	],

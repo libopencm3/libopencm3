@@ -36,6 +36,7 @@ libstm32_can_sources = files('can.c')
 # Sources for the USB FS peripherals
 libstm32_usb_fs_v1_sources = files('st_usbfs_v1.c')
 libstm32_usb_fs_v2_sources = files('st_usbfs_v2.c')
+libstm32_usb_fs_v3_sources = files('st_usbfs_v3.c')
 
 # Define a dependency for each generation of USB FS peripheral
 libstm32_usb_fs_v1 = declare_dependency(
@@ -44,6 +45,11 @@ libstm32_usb_fs_v1 = declare_dependency(
 
 libstm32_usb_fs_v2 = declare_dependency(
 	sources: [libstm32_usb_fs_sources, libstm32_usb_fs_v2_sources]
+)
+
+# The DRD USB block doesn't use the st_usbfs core: 32-bit packet memory
+libstm32_usb_fs_v3 = declare_dependency(
+	sources: libstm32_usb_fs_v3_sources
 )
 
 # Mapping of target platform names to subdirs
@@ -55,6 +61,7 @@ subdirs = {
 	'stm32f7': 'f7',
 	'stm32g0': 'g0',
 	'stm32g4': 'g4',
+	'stm32h5': 'h5',
 	'stm32h7': 'h7',
 	'stm32l4': 'l4',
 	'stm32u5': 'u5',
