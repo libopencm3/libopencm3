@@ -61,6 +61,7 @@ extern const usbd_driver stm32f207_usb_driver;
 extern const usbd_driver stm32u5_usb_driver;
 extern const usbd_driver stm32h7_usb_driver;
 extern const usbd_driver st_usbfs_v2_usb_driver;
+extern const usbd_driver st_usbfs_v3_usb_driver;
 #if !defined(STM32H7) && !defined(STM32U5)
 #define otgfs_usb_driver stm32f107_usb_driver
 #define otghs_usb_driver stm32f207_usb_driver
