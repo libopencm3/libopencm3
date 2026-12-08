@@ -28,6 +28,8 @@
 #	include <libopencm3/stm32/h7/nvic.h>
 #elif defined(STM32U5)
 #	include <libopencm3/stm32/u5/nvic.h>
+#elif defined(STM32H5)
+#	include <libopencm3/stm32/h5/nvic.h>
 
 #elif defined(GD32F1X0)
 #	include <libopencm3/gd32/f1x0/nvic.h>

@@ -46,6 +46,8 @@
 #       include <libopencm3/stm32/h7/flash.h>
 #elif defined(STM32U5)
 #       include <libopencm3/stm32/u5/flash.h>
+#elif defined(STM32H5)
+#       include <libopencm3/stm32/h5/flash.h>
 #elif defined(GD32F1X0)
 #       include <libopencm3/gd32/f1x0/flash.h>
 #else

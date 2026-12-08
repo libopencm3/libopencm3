@@ -32,6 +32,8 @@
 #       include <libopencm3/stm32/h7/crs.h>
 #elif defined(STM32U5)
 #       include <libopencm3/stm32/u5/crs.h>
+#elif defined(STM32H5)
+#       include <libopencm3/stm32/h5/crs.h>
 #else
 #       error "stm32 family not defined or not supported for this peripheral"
 #endif
