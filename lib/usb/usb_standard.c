@@ -235,6 +235,12 @@ static enum usbd_request_return_codes usb_standard_get_descriptor(
 			 */
 			sd->bLength = strlen(usbd_dev->extra_string) * 2 + sizeof(sd->bLength) + sizeof(sd->bDescriptorType);
 
+			/* The descriptor is assembled in the control buffer: never report
+			 * more than fits, in whole UTF-16 characters. */
+			if (sd->bLength > (usbd_dev->ctrl_buf_len & ~1U)) {
+				sd->bLength = (uint8_t)(usbd_dev->ctrl_buf_len & ~1U);
+			}
+
 			*len = MIN(*len, sd->bLength);
 
 			for (i = 0; i < (*len / 2) - 1; i++) {
@@ -263,6 +269,12 @@ static enum usbd_request_return_codes usb_standard_get_descriptor(
 			 * multiplication
 			 */
 			sd->bLength = strlen(usbd_dev->strings[array_idx]) * 2 + sizeof(sd->bLength) + sizeof(sd->bDescriptorType);
+
+			/* The descriptor is assembled in the control buffer: never report
+			 * more than fits, in whole UTF-16 characters. */
+			if (sd->bLength > (usbd_dev->ctrl_buf_len & ~1U)) {
+				sd->bLength = (uint8_t)(usbd_dev->ctrl_buf_len & ~1U);
+			}
 
 			*len = MIN(*len, sd->bLength);
 
