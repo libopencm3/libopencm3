@@ -301,7 +301,7 @@ void rcc_osc_off(enum rcc_osc osc)
 		RCC_CSR &= ~RCC_CSR_LSION;
 		break;
 	case RCC_PLL:
-		/* don't do anything */
+		RCC_CR &= ~RCC_CR_PLLON;
 		break;
 	}
 }
