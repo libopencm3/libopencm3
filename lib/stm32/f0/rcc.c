@@ -271,10 +271,12 @@ void rcc_osc_on(enum rcc_osc osc)
 /*---------------------------------------------------------------------------*/
 /** @brief RCC Turn off an Oscillator.
  *
- * Disable an oscillator and power off.
+ * Disable the specified oscillator.
  *
- * @note An oscillator cannot be turned off if it is selected as the system
- * clock.
+ * @note Before disabling an oscillator that is selected as the system
+ * clock or is the target of a pending system clock switch, the caller
+ * must select another clock source (SW) and confirm that the switch
+ * has completed (SWS).
  *
  * @param osc Oscillator ID
  */
