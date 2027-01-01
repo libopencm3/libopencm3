@@ -157,8 +157,8 @@
 
 /* Device Electronic Signature */
 /* On F7 the base address are different depending on the device ID in DBBGMCU. */
-#define DESIG_FLASH_SIZE_BASE_449		(0x1FF0F422U)
-#define DESIG_FLASH_SIZE_BASE_451    (0x1FF0F422U)
+#define DESIG_FLASH_SIZE_BASE_449		(0x1FF0F442U)
+#define DESIG_FLASH_SIZE_BASE_451    (0x1FF0F442U)
 #define DESIG_FLASH_SIZE_BASE_452    (0x1FF07A22U)
 
 #define DESIG_UNIQUE_ID_BASE_449		(0x1FF0F420U)
